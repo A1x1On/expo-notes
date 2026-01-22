@@ -1,0 +1,68 @@
+import { createSlice, PayloadAction } from '@reduxjs/toolkit'
+import { type INote, type INoteData, NOTE } from '../../entities/note'
+
+interface NoteState {
+  isLoading: boolean
+  // filter: IRouteFilter
+  // params: IRouteParams
+  data: INote[]
+  // headers: IHeader[]
+  // result: IClientRateResult
+  // singleMasks: IRouteSingleMasks
+  // formSet: IRoutesSetForm
+  // gtAction: IRouteGTAction
+}
+
+const initialState: NoteState = {
+  isLoading: false,
+  // filter: { ...ROUTE_FILTER },
+  // params: { ...ROUTE_PARAMS },
+  data: [],
+  // headers: [...HEADERS],
+  // result: { ...CLIENT_RATE_RESULT },
+  // singleMasks: { ...ROUTE_SINGLE_MASKS },
+  // formSet: { ...ROUTES_SET_FORM },
+  // gtAction: { ...ROUTE_GT_ACTION },
+}
+
+export const noteSlice = createSlice({
+  name: 'note',
+  initialState,
+  reducers: {
+    // reset: (state) => {
+    //   state.filter = { ...ROUTE_FILTER }
+    // },
+    // resetDialog: (state) => {
+    //   state.formSet = { ...ROUTES_SET_FORM }
+    //   state.result = { ...CLIENT_RATE_RESULT }
+    //   state.gtAction = { ...ROUTE_GT_ACTION }
+    // },
+    // setFilter: (state, action: PayloadAction<Partial<IRouteFilter>>) => {
+    //   state.filter = { ...state.filter, ...action.payload }
+    // },
+    // setParams: (state) => {
+    //   const { selectedAccounts, selectedCountries, selectedNetworks } = state.filter
+
+    //   state.params = {
+    //     criteria: {
+    //       ...ROUTE_PARAMS_CRITERIA,
+    //       client_id: selectedAccounts.map((a: IComboboxN) => a.value),
+    //       mcc: selectedCountries.map((a: IComboboxN) => a.value),
+    //       mnc: selectedNetworks.map((a: IComboboxNet) => [`${a.mcc},${a.value}`]),
+    //       rule: ROUTE_RULE_LOOSING,
+    //     },
+    //     options: ROUTE_PARAMS_OPTIONS,
+    //   }
+    // },
+    setData: (state, action: PayloadAction<INoteData>) => {
+      state.data = action.payload.data
+    },
+    setLoading: (state, action: PayloadAction<boolean>) => {
+      state.isLoading = action.payload
+    },
+  },
+})
+
+export const { setData, setLoading } = noteSlice.actions
+
+export default noteSlice.reducer

@@ -1,0 +1,78 @@
+import { useCallback } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import { useGetNotesMutation } from '../../services/noteService'
+import {
+  // reset,
+  // resetDialog,
+  // setFilter,
+  // setParams,
+  setData,
+  setLoading,
+} from './noteSlice'
+
+import type {} from // IRouteParams
+'../../entities/note'
+
+export const useRoute = () => {
+  const dispatch = useDispatch()
+  const [getNotes] = useGetNotesMutation()
+
+  // const routeState = useSelector((state: RootState) => state.route)
+
+  const fetch = useCallback(async () => {
+    // const { selectedAccounts } = routeState.filter
+
+    // if (!selectedAccounts.length) return
+
+    dispatch(setLoading(true))
+
+    // dispatch(setParams())
+
+    try {
+      // const params: IRouteParams = {
+      //   criteria: routeState.params.criteria,
+      //   options: routeState.params.options,
+      // }
+
+      const response = await getNotes().unwrap()
+      // dispatch(setData(response))
+    } catch (error) {
+      // Отправка в Sentry
+      console.error('Fetch routes error:', error)
+      // sendToSentry(error) - добавьте вашу реализацию
+    } finally {
+      dispatch(setLoading(false))
+    }
+  }, [
+    dispatch,
+    getNotes,
+    // routeState.filter, routeState.params
+  ])
+
+  // const handleReset = useCallback(() => {
+  //   dispatch(reset())
+  // }, [dispatch])
+
+  // const handleSetFilter = useCallback((filter: Partial<IRouteFilter>) => {
+  //   dispatch(setFilter(filter))
+  // }, [dispatch])
+
+  return {
+    // State
+    isLoading: routeState.isLoading,
+    // filter: routeState.filter,
+    // params: routeState.params,
+    data: routeState.data,
+    // headers: routeState.headers,
+    // result: routeState.result,
+    // singleMasks: routeState.singleMasks,
+    // formSet: routeState.formSet,
+    // gtAction: routeState.gtAction,
+
+    // Actions
+    fetch,
+    // reset: handleReset,
+    // resetDialog: handleResetDialog,
+    // setFilter: handleSetFilter,
+  }
+}

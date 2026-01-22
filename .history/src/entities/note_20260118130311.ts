@@ -1,0 +1,13 @@
+export interface INote {
+  id: number
+  updatedAt?: string
+  title: string
+  content: string
+  createdAt: string
+}
+
+export interface INoteData {
+  success: boolean
+  data: INote[]
+  count: number
+}
